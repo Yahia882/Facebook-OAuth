@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+
+    <title>Document</title>
+</head>
+<body>
+
+    <button onclick="facebookLogin()">Login with Facebook</button>
+
+    <script>
+        window.fbAsyncInit = function() {
+          FB.init({
+            appId      : '551938130817230',  
+            cookie     : true,           // Enable cookies to allow the server to access the session
+            xfbml      : true,           // Parse social plugins on this webpage
+            version    : 'v13.0'         // Use this Graph API version
+          });
+      
+          // Optional: Check the user's login status on page load
+          FB.getLoginStatus(function(response) {
+            statusChangeCallback(response);
+          });
+        };
+      
+        // Load the SDK asynchronously
+        (function(d, s, id){
+          var js, fjs = d.getElementsByTagName(s)[0];
+          if (d.getElementById(id)) {return;}
+          js = d.createElement(s); js.id = id;
+          js.src = "https://connect.facebook.net/en_US/sdk.js";
+          fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+
+
+        function facebookLogin() {
+  FB.login(function(response) {
+    if (response.authResponse) {
+      console.log('User logged in successfully:', response);
+    } else {
+      console.log('User login failed:', response);
+    }
+  });
+}
+
+      </script>
+      
+</body>
+</html>
